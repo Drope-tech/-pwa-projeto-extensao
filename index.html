@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Complex Shop</title>
+
+  <!-- Preload fontes Google para melhorar FCP/LCP -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Inter:wght@300;400;600&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet"></noscript>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .font-orbitron { font-family: "Orbitron", sans-serif; }
+    .font-inter { font-family: "Inter", sans-serif; }
+  </style>
+
+  <!-- Favicon / ícones -->
+  <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+
+  <!-- Manifest PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0ea5e9">
+</head>
+
+<body class="min-h-screen bg-slate-900 text-slate-200 font-inter">
+
+  <!-- Acessibilidade -->
+  <a href="#conteudo-principal"
+     class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-cyan-600 text-white px-3 py-2 rounded">
+    Ir para o conteúdo principal
+  </a>
+
+  <!-- HEADER -->
+  <header class="bg-slate-800 border-b border-slate-700 p-6 shadow-lg flex items-center gap-4">
+    <img src="assets/logo.png" alt="Logo Complex Shop"
+         class="w-12 h-12 object-contain"
+         width="48" height="48" loading="eager">
+
+    <div>
+      <h1 class="text-xl font-bold font-orbitron tracking-wide text-cyan-400">
+        COMPLEX SHOP
+      </h1>
+      <p class="mt-1 text-slate-400 text-sm">
+        Periféricos em geral.
+      </p>
+    </div>
+  </header>
+
+  <main id="app" class="max-w-5xl mx-auto px-4 pb-24" id="conteudo-principal">
+
+    <!-- NAV -->
+    <nav class="mt-4 bg-slate-800 rounded-lg border border-slate-700 shadow px-4 py-3"
+         aria-label="Navegação principal">
+      <button
+        class="md:hidden inline-flex items-center gap-2 rounded bg-cyan-600 px-3 py-2 text-white
+        focus:outline-none focus:ring-2 focus:ring-cyan-400"
+        @click="menuAberto = !menuAberto"
+        :aria-expanded="menuAberto.toString()"
+        aria-controls="menu-principal">
+        ☰ Menu
+      </button>
+
+      <ul id="menu-principal" class="mt-3 md:mt-0 md:flex md:gap-6"
+          :class="menuAberto ? 'block' : 'hidden md:flex'">
+        <li><a class="hover:text-cyan-400 transition" href="#inicio">Início</a></li>
+        <li><a class="hover:text-cyan-400 transition" href="#sobre">Sobre</a></li>
+        <li><a class="hover:text-cyan-400 transition" href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+<!-- Banner Black Friday -->
+<div class="mt-6 w-full flex justify-center">
+  <img 
+    src="image/blackfriday.webp" 
+    alt="Banner Black Friday 10% OFF"
+    class="w-full max-w-4xl rounded-xl border border-slate-700 shadow-lg"
+    width="1200" height="300"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+  >
+</div>
+
+
+    <!-- SEÇÃO INÍCIO -->
+    <section id="inicio" aria-labelledby="sec-intro"
+             class="bg-slate-800 rounded-xl border border-slate-700 shadow p-6 mt-6">
+      <h2 id="sec-intro" class="text-xl font-orbitron text-cyan-300 font-semibold">Black Friday é aqui na COMPLEX!</h2>
+      <p class="mt-2 text-slate-300">10% OFF na primeira compra! <!-- <strong class="text-cyan-400">{{ contador }}</strong></p> -->
+    
+    </section>
+
+    <!-- SEÇÃO VITRINE -->
+<section id="sobre" aria-labelledby="vitrine"
+         class="bg-slate-800 rounded-xl border border-slate-700 shadow p-6 mt-6">
+  <h2 id="vitrine" class="text-xl font-orbitron text-cyan-300 font-semibold">Vitrine</h2>
+
+  <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <article v-for="p in produtos" :key="p.id"
+             class="rounded-lg border border-slate-700 bg-slate-900 p-4 hover:border-cyan-400 transition">
+
+      <!-- IMAGEM OTIMIZADA -->
+      <img 
+        :src="p.imagem" 
+        :alt="p.nome"
+        class="w-full max-w-[160px] h-[140px] mx-auto object-contain mb-3"
+        width="160" height="140"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+      >
+
+      <h3 class="font-semibold text-slate-100 text-center">{{ p.nome }}</h3>
+      <p class="text-cyan-400 font-bold text-center">R$ {{ p.preco.toFixed(2) }}</p>
+
+      <button
+        class="mt-3 rounded bg-cyan-600 px-3 py-1 text-white hover:bg-cyan-500 transition focus:ring-2 focus:ring-cyan-400 w-full"
+        @click="adicionarCarrinho(p)"
+        aria-label="Adicionar ao carrinho">
+        Adicionar
+      </button>
+    </article>
+  </div>
+</section>
+
+
+    <!-- SEÇÃO CARRINHO -->
+    <section id="contato" aria-labelledby="carrinho"
+             class="bg-slate-800 rounded-xl border border-slate-700 shadow p-6 mt-6">
+      <h2 id="carrinho" class="text-xl font-orbitron text-cyan-300 font-semibold">Carrinho</h2>
+
+      <p class="mt-2">
+        Itens: <strong class="text-cyan-400">{{ carrinho.length }}</strong> |
+        Total: <strong class="text-cyan-400">R$ {{ total.toFixed(2) }}</strong>
+      </p>
+
+      <ul class="mt-3 space-y-2">
+        <li v-for="(c, idx) in carrinho" :key="idx"
+            class="flex items-center justify-between gap-3 border-b border-slate-700 pb-2 text-slate-200">
+          <span>{{ c.nome }} — R$ {{ c.preco.toFixed(2) }}</span>
+          <button class="rounded bg-red-600 px-3 py-1 hover:bg-red-500 focus:ring-2 focus:ring-cyan-400"
+                  @click="removerCarrinho(idx)"
+                  aria-label="Remover do carrinho">
+            Remover
+          </button>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-8 text-sm text-slate-500">
+    <p>2025 — Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Vue 3 -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+  <!-- App -->
+  <script>
+    const { createApp } = Vue;
+    createApp({
+      data() {
+        return {
+          produtos: [
+            { id:1, nome:'Mouse', preco:125.90, imagem:'assets/Mouse.webp' },
+            { id:2, nome:'Teclado', preco:235.99, imagem:'assets/Teclado.webp' },
+            { id:3, nome:'Headset', preco:99.99, imagem:'assets/Headset.webp' }
+          ],
+          carrinho: [],
+          contador: 0,
+          menuAberto: false
+        }
+      },
+      methods: {
+        adicionarCarrinho(p) { this.carrinho.push(p); },
+        removerCarrinho(idx) { this.carrinho.splice(idx, 1); }
+      },
+      computed: {
+        total() { return this.carrinho.reduce((soma, item) => soma + item.preco, 0); }
+      }
+    }).mount('#app');
+  </script>
+
+  <!-- Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+
+</body>
+</html>
